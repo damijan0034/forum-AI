@@ -1,0 +1,37 @@
+
+.profile-container {
+    max-width: 900px;
+    margin: 40px auto;
+    padding: 20px;
+}
+
+.profile-card {
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    margin-bottom: 30px;
+}
+
+.profile-card h1 {
+    color: var(--primary);
+}
+
+.profile-stats {
+    display: flex;
+    gap: 50px;
+    margin-top: 25px;
+}
+
+.profile-stats h2 {
+    color: var(--primary);
+    margin-bottom: 0;
+}
+
+.profile-stats p {
+    color: var(--muted);
+}
+
+.profile-container > h2 {
+    margin-bottom: 20px;
+}

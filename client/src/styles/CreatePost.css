@@ -1,0 +1,128 @@
+
+.create-post-container {
+    width: 100%;
+    max-width: 850px;
+    margin: 40px auto;
+    padding: 20px;
+}
+
+.create-post-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 35px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.04);
+}
+
+.create-post-header {
+    margin-bottom: 30px;
+}
+
+.create-post-header h1 {
+    font-size: 30px;
+    color: var(--text);
+    margin-bottom: 10px;
+}
+
+.create-post-header p {
+    color: var(--muted);
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 22px;
+}
+
+.form-group label {
+    font-weight: bold;
+    color: var(--text);
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 15px;
+}
+
+.form-group textarea {
+    min-height: 200px;
+    line-height: 1.6;
+}
+
+.create-post-buttons {
+    display: flex;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.create-post-buttons button {
+    min-width: 120px;
+}
+
+.create-post-buttons .cancel-button {
+    background: #6b7280;
+}
+
+.create-post-buttons .cancel-button:hover {
+    background: #4b5563;
+}
+
+.create-post-buttons button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.create-post-error {
+    background: #fee2e2;
+    color: #991b1b;
+    padding: 12px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
+
+/* Tablet */
+
+@media (max-width: 768px) {
+    .create-post-container {
+        margin: 25px auto;
+        padding: 15px;
+    }
+
+    .create-post-card {
+        padding: 25px;
+    }
+}
+
+/* Mobilni telefon */
+
+@media (max-width: 500px) {
+    .create-post-container {
+        padding: 12px;
+    }
+
+    .create-post-card {
+        padding: 18px;
+    }
+
+    .create-post-header h1 {
+        font-size: 24px;
+    }
+
+    .form-group textarea {
+        min-height: 160px;
+    }
+
+    .create-post-buttons {
+        flex-direction: column;
+    }
+
+    .create-post-buttons button {
+        width: 100%;
+    }
+}
