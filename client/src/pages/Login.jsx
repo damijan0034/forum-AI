@@ -19,6 +19,8 @@ function Login() {
     async function handleSubmit(e) {
         e.preventDefault();
 
+        console.log("LOGIN SUBMIT");
+
         try {
             setSaving(true);
             setError("");
