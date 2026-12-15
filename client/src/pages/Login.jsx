@@ -17,28 +17,33 @@ function Login() {
     const navigate = useNavigate();
 
     async function handleSubmit(e) {
-        e.preventDefault();
+    e.preventDefault();
 
-        console.log("LOGIN SUBMIT");
+    console.log("1. Submit pokrenut");
 
-        try {
-            setSaving(true);
-            setError("");
+    try {
+        setSaving(true);
+        setError("");
 
-            await login(email.trim(), password);
+        console.log("2. Pozivam login funkciju");
 
-            navigate("/");
+        await login(email.trim(), password);
 
-        } catch (error) {
-            setError(
-                error.response?.data?.message ||
-                "Greška prilikom prijavljivanja."
-            );
-        } finally {
-            setSaving(false);
-        }
+        console.log("3. Login uspešan");
+
+        navigate("/");
+
+    } catch (error) {
+        console.log("LOGIN ERROR:", error);
+
+        setError(
+            error.response?.data?.message ||
+            "Greška prilikom prijavljivanja."
+        );
+    } finally {
+        setSaving(false);
     }
-
+}
     return (
         <div className="auth-container">
 
