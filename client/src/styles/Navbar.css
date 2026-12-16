@@ -77,3 +77,15 @@
 .nav-logout:hover {
     background: #b91c1c;
 }
+
+.navbar-brand a {
+    font-size: 26px;
+    font-weight: bold;
+    color: #ffffff;
+    text-decoration: none;
+    letter-spacing: 1px;
+}
+
+.navbar-brand a:hover {
+    color: #38bdf8;
+}
