@@ -16,7 +16,7 @@ function Navbar() {
         <nav className="navbar">
 
             <div className="navbar-brand">
-                <Link to="/">Balkan Forum</Link>
+                <Link to="/">Balkan Caffe</Link>
             </div>
 
             <div className="navbar-links">
