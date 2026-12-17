@@ -166,7 +166,7 @@ function PostDetails() {
 
                 <div className="post-detail-meta">
                     <span className="post-category">
-                        {post.category || "General"}
+                        {post.category || "knjizevnost"}
                     </span>
 
                     {post.createdAt && (
