@@ -72,10 +72,10 @@ function Posts() {
                     }}
                 >
                     <option value="All">Sve kategorije</option>
-                    <option value="General">General</option>
-                    <option value="Technology">Technology</option>
-                    <option value="Programming">Programming</option>
-                    <option value="Education">Education</option>
+                    <option value="knjizevnost">knjizevnost</option>
+                    <option value="aforizam">aforizam</option>
+                    <option value="muzika">muzika</option>
+                    <option value="razno">razno</option>
                 </select>
 
             </div>
