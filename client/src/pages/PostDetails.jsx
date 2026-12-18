@@ -196,12 +196,12 @@ function PostDetails() {
                                 onClick={handleToggleLike}
                                 disabled={likeLoading}
                             >
-                                {likeLoading
+                                {/* {likeLoading
                                     ? "Učitavanje..."
                                     : isLiked
                                         ? "♥ Unlike"
                                         : "♡ Like"
-                                }
+                                } */}
                             </button>
                         ) : (
                             <p>Prijavi se da bi lajkovao objavu.</p>
@@ -284,7 +284,7 @@ function PostDetails() {
 
                 {/* Forma za komentar */}
 
-                {user ? (
+                {/* {user ? (
                     <form
                         className="comment-form"
                         onSubmit={handleCommentSubmit}
@@ -308,7 +308,7 @@ function PostDetails() {
                     <p>
                         Prijavi se da bi mogao da komentarišeš.
                     </p>
-                )}
+                )} */}
 
                 {commentError && (
                     <p className="error-message">
