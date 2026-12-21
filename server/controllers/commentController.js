@@ -11,6 +11,12 @@ export const createComment = async (req, res) => {
             });
         }
 
+        if (post.author.toString() === req.user.id) {
+    return res.status(403).json({
+        message: "Ne možete komentarisati sopstvenu objavu"
+    });
+}
+
         const comment = await Comment.create({
             content: req.body.content,
             author: req.user.id,

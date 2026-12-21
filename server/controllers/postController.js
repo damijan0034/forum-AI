@@ -209,6 +209,12 @@ export const toggleLike = async (req, res) => {
 
         const userId = req.user.id;
 
+        if (post.author.toString() === userId) {
+    return res.status(403).json({
+        message: "Ne možete lajkovati sopstvenu objavu"
+    });
+}
+
         const alreadyLiked = post.likes.some(
             (like) => like.toString() === userId
         );

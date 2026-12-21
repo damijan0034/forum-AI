@@ -190,7 +190,7 @@ function PostDetails() {
 
                     <div className="like-group">
 
-                        {user ? (
+                        {user && !isAuthor ? (
                             <button
                                 className={`like-button ${isLiked ? "liked" : ""}`}
                                 onClick={handleToggleLike}
@@ -207,11 +207,15 @@ function PostDetails() {
                             <p>Prijavi se da bi lajkovao objavu.</p>
                         )}
 
+                        
+
                         <span className="like-count">
                             ♥ {likesCount} Likes
                         </span>
 
                     </div>
+
+                    
 
                     {isAuthor && (
                         <div className="owner-actions">
@@ -284,7 +288,7 @@ function PostDetails() {
 
                 {/* Forma za komentar */}
 
-                {user ? (
+                {user && !isAuthor ? (
                     <form
                         className="comment-form"
                         onSubmit={handleCommentSubmit}
@@ -306,7 +310,7 @@ function PostDetails() {
                     </form>
                 ) : (
                     <p>
-                        Prijavi se da bi mogao da komentarišeš.
+                        ne možeš lajkovati niti komentarisati sopstvenu objavu.
                     </p>
                 )}
 
