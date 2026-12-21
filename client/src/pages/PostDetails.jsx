@@ -204,7 +204,7 @@ function PostDetails() {
                                 }
                             </button>
                         ) : (
-                            <p>Prijavi se da bi lajkovao objavu.</p>
+                            <p>Ne možeš lajkovati  sopstvenu objavu.</p>
                         )}
 
                         
