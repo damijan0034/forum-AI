@@ -89,3 +89,17 @@
 .navbar-brand a:hover {
     color: #38bdf8;
 }
+
+.navbar-brand a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+}
+
+.navbar-logo {
+    width: 38px;
+    height: 38px;
+    object-fit: contain;
+    border-radius: 8px;
+}
