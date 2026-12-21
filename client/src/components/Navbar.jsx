@@ -15,9 +15,16 @@ function Navbar() {
     return (
         <nav className="navbar">
 
-            <div className="navbar-brand">
-                <Link to="/">Balkan Caffe</Link>
-            </div>
+         <div className="navbar-brand">
+    <Link to="/">
+        <img
+            src="/favicon.png"
+            alt="Balkan Caffe logo"
+            className="navbar-logo"
+        />
+        <span>Balkan Caffe</span>
+    </Link>
+</div>
 
             <div className="navbar-links">
 
