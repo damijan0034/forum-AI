@@ -10,6 +10,7 @@ import api from "../api/api";
 import { useAuth } from "../context/AuthContext.jsx";
 
 import "../styles/PostDetails.css";
+import { Helmet } from "react-helmet-async";
 
 function PostDetails() {
 
@@ -155,6 +156,38 @@ function PostDetails() {
 
     return (
         <main className="post-details-container">
+<Helmet>
+    <title>{post.title} | Balkan Caffe</title>
+
+    <meta
+        name="description"
+        content={post.content.replace(/\s+/g, " ").trim().substring(0, 155)}
+    />
+
+    <meta property="og:type" content="article" />
+
+    <meta
+        property="og:title"
+        content={`${post.title} | Balkan Caffe`}
+    />
+
+    <meta
+        property="og:description"
+        content={post.content.replace(/\s+/g, " ").trim().substring(0, 155)}
+    />
+
+    <meta
+        property="og:url"
+        content={`https://balkanforum.vercel.app/posts/${id}`}
+    />
+
+    {post.createdAt && (
+        <meta
+            property="article:published_time"
+            content={post.createdAt}
+        />
+    )}
+</Helmet>
 
             <Link to="/posts" className="back-link">
                 ← Sve objave
