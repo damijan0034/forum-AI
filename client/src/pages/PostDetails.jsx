@@ -32,6 +32,8 @@ function PostDetails() {
 
     const userId = user?._id || user?.id;
 
+
+
     // Učitavanje objave
     useEffect(() => {
         async function getPost() {
@@ -144,6 +146,19 @@ function PostDetails() {
         return <p>Objava nije pronađena.</p>;
     }
 
+        const postSchema = {
+    "@context": "https://schema.org",
+    "@type": "DiscussionForumPosting",
+    "headline": post.title,
+    "articleBody": post.content,
+    "datePublished": post.createdAt,
+    "author": {
+        "@type": "Person",
+        "name": post.author?.username
+    },
+    "url": `https://balkanforum.vercel.app/posts/${id}`
+};
+
     const isLiked = userId && post.likes?.some(
         like => String(like?._id || like) === String(userId)
     );
@@ -187,6 +202,10 @@ function PostDetails() {
             content={post.createdAt}
         />
     )}
+
+    <script type="application/ld+json">
+    {JSON.stringify(postSchema)}
+</script>
 </Helmet>
 
             <Link to="/posts" className="back-link">

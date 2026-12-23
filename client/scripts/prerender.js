@@ -1,0 +1,96 @@
+
+import fs from "fs";
+import path from "path";
+
+const API_URL = "https://forum-ai-sxxx.onrender.com";
+
+async function prerenderPosts() {
+    try {
+        console.log("Učitavanje objava...");
+
+        const response = await fetch(`${API_URL}/api/posts`);
+
+        if (!response.ok) {
+            throw new Error("Greška pri učitavanju objava.");
+        }
+
+        const posts = await response.json();
+
+        const distPath = path.resolve("dist");
+        const templatePath = path.join(distPath, "index.html");
+
+        const template = fs.readFileSync(templatePath, "utf-8");
+
+        for (const post of posts) {
+            const postPath = path.join(distPath, "posts", post._id);
+            
+            fs.mkdirSync(postPath, { recursive: true });
+
+            const title = `${post.title} | Balkan Caffe`;
+            const description = post.content
+                .replace(/<[^>]*>/g, "")
+                .replace(/\s+/g, " ")
+                .slice(0, 160);
+
+            const postUrl = `https://balkanforum.vercel.app/posts/${post._id}`;
+
+            let html = template;
+
+            html = html.replace(
+                /<title>.*?<\/title>/,
+                `<title>${escapeHtml(title)}</title>`
+            );
+
+         html = html.replace(
+    /<meta\s+name="description"[\s\S]*?>/,
+    `<meta name="description" content="${escapeHtml(description)}">`
+);
+
+            html = html.replace(
+                /<link rel="canonical"[^>]*>/,
+                `<link rel="canonical" href="${postUrl}">`
+            );
+
+            html = html.replace(
+                /<meta property="og:type"[^>]*>/,
+                '<meta property="og:type" content="article">'
+            );
+
+            html = html.replace(
+                /<meta property="og:title"[^>]*>/,
+                `<meta property="og:title" content="${escapeHtml(title)}">`
+            );
+
+          html = html.replace(
+    /<meta\s+property="og:description"[\s\S]*?>/,
+    `<meta property="og:description" content="${escapeHtml(description)}">`
+);
+
+            html = html.replace(
+                /<meta property="og:url"[^>]*>/,
+                `<meta property="og:url" content="${postUrl}">`
+            );
+
+            const outputPath = path.join(postPath, "index.html");
+
+            fs.writeFileSync(outputPath, html, "utf-8");
+
+            console.log(`Prerenderovana objava: ${post.title}`);
+        }
+
+        console.log("Prerenderovanje završeno!");
+    } catch (error) {
+        console.error("Greška:", error.message);
+        process.exit(1);
+    }
+}
+
+function escapeHtml(text) {
+    return String(text)
+        .replace(/&/g, "&amp;")
+        .replace(/"/g, "&quot;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;");
+}
+
+prerenderPosts();
