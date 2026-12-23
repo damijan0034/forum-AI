@@ -32,7 +32,7 @@ async function prerenderPosts() {
                 .replace(/\s+/g, " ")
                 .slice(0, 160);
 
-            const postUrl = `https://balkanforum.vercel.app/posts/${post._id}`;
+           const postUrl = `https://balkanforum.vercel.app/posts/${post._id}/`;
 
             let html = template;
 
@@ -77,6 +77,29 @@ async function prerenderPosts() {
 
             console.log(`Prerenderovana objava: ${post.title}`);
         }
+
+
+        const sitemapUrls = [
+            "https://balkanforum.vercel.app/",
+            "https://balkanforum.vercel.app/posts",
+            "https://balkanforum.vercel.app/login",
+            "https://balkanforum.vercel.app/register",
+            ...posts.map(post =>
+                `https://balkanforum.vercel.app/posts/${post._id}/`
+            )
+        ];
+
+        const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${sitemapUrls.map(url => `    <url><loc>${url}</loc></url>`).join("\n")}
+</urlset>`;
+
+        fs.writeFileSync(
+            path.join(distPath, "sitemap.xml"),
+            sitemap,
+            "utf-8"
+        );
+
 
         console.log("Prerenderovanje završeno!");
     } catch (error) {
