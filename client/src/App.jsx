@@ -1,5 +1,5 @@
 import { BrowserRouter, Routes, Route, Link } from "react-router-dom";
-
+import { Helmet } from "react-helmet-async";
 import { useAuth } from "./context/AuthContext.jsx";
 import Login from "./pages/Login.jsx";
 import Register from "./pages/Register.jsx";
@@ -21,8 +21,24 @@ function Home() {
   }
 
   return (
+   
+     
     <div>
-      <h1>Forum App</h1>
+      <Helmet>
+        <title>Balkan Caffe – Mesto za razgovor i razmenu ideja</title>
+
+        <meta
+          name="description"
+          content="Balkan Caffe je mesto za razgovor, razmenu mišljenja, iskustava, saveta i zanimljivih tema."
+        />
+
+        <link
+          rel="canonical"
+          href="https://balkanforum.vercel.app/"
+        />
+      </Helmet>
+
+      <h1>Balkan Caffe – mesto za razgovor</h1>
 
       {user ? (
         <div>
