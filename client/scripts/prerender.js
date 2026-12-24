@@ -21,6 +21,50 @@ async function prerenderPosts() {
 
         const template = fs.readFileSync(templatePath, "utf-8");
 
+        const postsHtmlPath = path.join(distPath, "posts");
+
+fs.mkdirSync(postsHtmlPath, { recursive: true });
+
+let postsHtml = template;
+
+postsHtml = postsHtml.replace(
+    /<title>.*?<\/title>/,
+    "<title>Objave i diskusije | Balkan Caffe</title>"
+);
+
+postsHtml = postsHtml.replace(
+    /<meta\s+name="description"[\s\S]*?>/,
+    '<meta name="description" content="Pogledajte najnovije objave na Balkan Caffe forumu. Razgovarajte o muzici, književnosti, aforizmima i drugim zanimljivim temama.">'
+);
+
+postsHtml = postsHtml.replace(
+    /<link rel="canonical"[^>]*>/,
+    '<link rel="canonical" href="https://balkanforum.vercel.app/posts">'
+);
+
+postsHtml = postsHtml.replace(
+    /<meta property="og:title"[^>]*>/,
+    '<meta property="og:title" content="Objave i diskusije | Balkan Caffe">'
+);
+
+postsHtml = postsHtml.replace(
+    /<meta\s+property="og:description"[\s\S]*?>/,
+    '<meta property="og:description" content="Mesto za razgovor, razmenu mišljenja i zanimljive teme.">'
+);
+
+postsHtml = postsHtml.replace(
+    /<meta property="og:url"[^>]*>/,
+    '<meta property="og:url" content="https://balkanforum.vercel.app/posts">'
+);
+
+fs.writeFileSync(
+    path.join(postsHtmlPath, "index.html"),
+    postsHtml,
+    "utf-8"
+);
+
+console.log("Prerenderovana stranica sa objavama.");
+
         for (const post of posts) {
             const postPath = path.join(distPath, "posts", post._id);
             

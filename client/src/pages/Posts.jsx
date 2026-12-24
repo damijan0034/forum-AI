@@ -1,8 +1,10 @@
-
+import { Helmet } from "react-helmet-async";
 import { useState, useEffect } from "react";
 import api from "../api/api";
 import { Link } from "react-router-dom";
 import "../styles/Posts.css";
+
+
 
 function Posts() {
     const [posts, setPosts] = useState([]);
@@ -47,6 +49,33 @@ function Posts() {
 
     return (
         <div className="posts-container">
+
+            <Helmet>
+    <title>Objave i diskusije | Balkan Caffe</title>
+
+    <meta
+        name="description"
+        content="Pogledajte najnovije objave na Balkan Caffe forumu. Razgovarajte o muzici, književnosti, aforizmima i drugim zanimljivim temama."
+    />
+
+    <meta name="robots" content="index, follow" />
+
+    <link
+        rel="canonical"
+        href="https://balkanforum.vercel.app/posts"
+    />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Objave i diskusije | Balkan Caffe" />
+    <meta
+        property="og:description"
+        content="Mesto za razgovor, razmenu mišljenja i zanimljive teme."
+    />
+    <meta
+        property="og:url"
+        content="https://balkanforum.vercel.app/posts"
+    />
+</Helmet>
 
             <div className="posts-header">
                 <h1>Forum – objave</h1>
