@@ -71,6 +71,45 @@ async function prerenderPosts() {
                 `<meta property="og:url" content="${postUrl}">`
             );
 
+            html = html.replace(
+    /<meta\s+property="og:image"[\s\S]*?>/,
+    '<meta property="og:image" content="https://balkanforum.vercel.app/favicon.png">'
+);
+
+html = html.replace(
+    /<meta\s+name="twitter:card"[^>]*>/,
+    '<meta name="twitter:card" content="summary">'
+);
+
+html = html.replace(
+    /<meta\s+property="article:section"[^>]*>/,
+    `<meta property="article:section" content="${escapeHtml(post.category || "Ostalo")}">`
+);
+
+const postSchema = {
+    "@context": "https://schema.org",
+    "@type": "DiscussionForumPosting",
+    "headline": post.title,
+    "articleBody": post.content,
+    "datePublished": post.createdAt,
+    "dateModified": post.updatedAt || post.createdAt,
+    "author": {
+        "@type": "Person",
+        "name": post.author?.username || "Nepoznat autor"
+    },
+    "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": postUrl
+    }
+};
+
+const schemaJson = JSON.stringify(postSchema).replace(/</g, "\\u003c");
+
+html = html.replace(
+    "</head>",
+    `<script type="application/ld+json">${schemaJson}</script>\n</head>`
+);
+
             const outputPath = path.join(postPath, "index.html");
 
             fs.writeFileSync(outputPath, html, "utf-8");

@@ -146,17 +146,28 @@ function PostDetails() {
         return <p>Objava nije pronađena.</p>;
     }
 
-        const postSchema = {
+    const metaDescription = post.content
+    .replace(/<[^>]*>/g, "")
+    .replace(/\s+/g, " ")
+    .trim()
+    .substring(0, 155);
+
+    
+const postSchema = {
     "@context": "https://schema.org",
     "@type": "DiscussionForumPosting",
     "headline": post.title,
     "articleBody": post.content,
     "datePublished": post.createdAt,
+    "dateModified": post.updatedAt || post.createdAt,
     "author": {
         "@type": "Person",
         "name": post.author?.username
     },
-    "url": `https://balkanforum.vercel.app/posts/${id}`
+    "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": `https://balkanforum.vercel.app/posts/${id}/`
+    }
 };
 
     const isLiked = userId && post.likes?.some(
@@ -174,27 +185,47 @@ function PostDetails() {
 <Helmet>
     <title>{post.title} | Balkan Caffe</title>
 
-    <meta
-        name="description"
-        content={post.content.replace(/\s+/g, " ").trim().substring(0, 155)}
-    />
+   <meta
+    name="description"
+    content={metaDescription}
+/>
 
     <meta property="og:type" content="article" />
+
+    <meta
+    property="article:section"
+    content={post.category || "Ostalo"}
+/>
+
+    <meta
+    property="og:image"
+    content="https://balkanforum.vercel.app/favicon.png"
+/>
+
+<meta
+    name="twitter:card"
+    content="summary"
+/>
 
     <meta
         property="og:title"
         content={`${post.title} | Balkan Caffe`}
     />
 
-    <meta
-        property="og:description"
-        content={post.content.replace(/\s+/g, " ").trim().substring(0, 155)}
-    />
+  <meta
+    property="og:description"
+    content={metaDescription}
+/>
 
     <meta
         property="og:url"
         content={`https://balkanforum.vercel.app/posts/${id}`}
     />
+
+    <link
+    rel="canonical"
+    href={`https://balkanforum.vercel.app/posts/${id}/`}
+/>
 
     {post.createdAt && (
         <meta
