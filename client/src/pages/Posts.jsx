@@ -43,9 +43,7 @@ function Posts() {
 
     }, [page, search, category]);
 
-    if (loading) {
-        return <p>Učitavanje objava...</p>;
-    }
+    
 
     return (
         <div className="posts-container">
@@ -108,8 +106,32 @@ function Posts() {
                 </select>
 
             </div>
+ 
+              {loading ? (
+    <p>Učitavanje objava...</p>
+) : posts.length === 0 ? (
+    <p>Nema objava koje odgovaraju pretrazi.</p>
+) : (
+    posts.map((post) => (  <div className="post-card" key={post._id}>
 
-            {posts.length === 0 ? (
+                        <Link to={`/posts/${post._id}`}>
+                            <h2>{post.title}</h2>
+                            <p>{post.content}</p>
+                        </Link>
+
+                        <p>
+                            Kategorija: {post.category}
+                        </p>
+
+                        <p className="post-likes">
+                            ❤️ {post.likes?.length || 0} Likes
+                        </p>
+
+                    </div>
+                ))
+            )}  
+
+             {/* {posts.length === 0 ? (
                 <p>Nema objava koje odgovaraju pretrazi.</p>
             ) : (
                 posts.map((post) => (
@@ -130,7 +152,7 @@ function Posts() {
 
                     </div>
                 ))
-            )}
+            )}  */}
 
             <div className="pagination">
 

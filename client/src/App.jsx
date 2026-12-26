@@ -14,11 +14,7 @@ import "./styles/Navbar.css";
 import Navbar from "./components/Navbar.jsx";
 
 function Home() {
-  const { user, logout, loading } = useAuth();
-
-  if (loading) {
-    return <h2>Loading...</h2>;
-  }
+  const { user, logout } = useAuth();
 
   return (
    
