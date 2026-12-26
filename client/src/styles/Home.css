@@ -1,0 +1,378 @@
+
+.home-page {
+    min-height: calc(100vh - 70px);
+    background: #f3f5fb;
+}
+
+.home-hero {
+    min-height: 520px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 70px 8%;
+    background: linear-gradient(135deg, #24264a, #101936);
+    color: white;
+    text-align: center;
+}
+
+.home-content {
+    max-width: 850px;
+}
+
+.home-label {
+    display: inline-block;
+    color: #a5b4fc;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+}
+
+.home-content h1 {
+    font-size: 54px;
+    line-height: 1.15;
+    margin-bottom: 25px;
+}
+
+.home-content h1 span {
+    color: #818cf8;
+}
+
+.home-content p {
+    max-width: 650px;
+    margin: 0 auto 35px;
+    color: #d1d5db;
+    font-size: 18px;
+    line-height: 1.7;
+}
+
+.home-buttons {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.home-primary-btn,
+.home-secondary-btn {
+    display: inline-block;
+    padding: 14px 25px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.25s ease;
+}
+
+.home-primary-btn {
+    background: #4f46e5;
+    color: white;
+}
+
+.home-primary-btn:hover {
+    background: #6366f1;
+    transform: translateY(-3px);
+}
+
+.home-secondary-btn {
+    border: 1px solid #a5b4fc;
+    color: white;
+}
+
+.home-secondary-btn:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.home-welcome {
+    margin-top: 35px;
+}
+
+.home-welcome h2 {
+    margin-bottom: 15px;
+}
+
+.home-welcome button {
+    background: #dc2626;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+/* Mobilni prikaz */
+
+@media (max-width: 700px) {
+    .home-hero {
+        min-height: 450px;
+        padding: 55px 20px;
+    }
+
+    .home-content h1 {
+        font-size: 36px;
+    }
+
+    .home-content p {
+        font-size: 16px;
+    }
+
+    .home-label {
+        font-size: 11px;
+        letter-spacing: 1px;
+    }
+
+    .home-buttons {
+        flex-direction: column;
+    }
+
+    .home-primary-btn,
+    .home-secondary-btn {
+        width: 100%;
+        max-width: 260px;
+        text-align: center;
+    }
+}
+
+
+/* Kategorije */
+
+.home-categories {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 65px 25px;
+}
+
+.categories-heading {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.categories-heading h2 {
+    color: #24264a;
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+.categories-heading p {
+    color: #64748b;
+    font-size: 16px;
+}
+
+.categories-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 22px;
+}
+
+.category-card {
+    background: white;
+    padding: 30px 22px;
+    border-radius: 14px;
+    text-decoration: none;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.06);
+    border: 1px solid #e5e7eb;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.category-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 10px 25px rgba(36, 38, 74, 0.12);
+}
+
+.category-card span {
+    font-size: 34px;
+}
+
+.category-card h3 {
+    color: #24264a;
+    font-size: 20px;
+    margin: 18px 0 10px;
+}
+
+.category-card p {
+    color: #64748b;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* Mobilni prikaz */
+
+@media (max-width: 900px) {
+    .categories-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 500px) {
+    .home-categories {
+        padding: 45px 18px;
+    }
+
+    .categories-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .categories-heading h2 {
+        font-size: 27px;
+    }
+}
+
+
+/* Zašto Balkan Caffe */
+
+.home-benefits {
+    background: #ffffff;
+    padding: 70px 8%;
+}
+
+.benefits-heading {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.benefits-heading h2 {
+    color: #24264a;
+    font-size: 32px;
+    margin-bottom: 12px;
+}
+
+.benefits-heading p {
+    color: #64748b;
+    font-size: 16px;
+}
+
+.benefits-grid {
+    max-width: 1150px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.benefit-card {
+    padding: 32px 25px;
+    text-align: center;
+    background: #f8f9fd;
+    border: 1px solid #e5e7eb;
+    border-radius: 14px;
+    transition: transform 0.25s ease,
+                box-shadow 0.25s ease;
+}
+
+.benefit-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(36, 38, 74, 0.09);
+}
+
+.benefit-card span {
+    font-size: 36px;
+}
+
+.benefit-card h3 {
+    color: #24264a;
+    font-size: 20px;
+    margin: 18px 0 12px;
+}
+
+.benefit-card p {
+    color: #64748b;
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+/* Mobilni prikaz */
+
+@media (max-width: 700px) {
+    .home-benefits {
+        padding: 50px 20px;
+    }
+
+    .benefits-heading h2 {
+        font-size: 27px;
+    }
+
+    .benefits-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+}
+
+
+.home-footer {
+    background: #24264a;
+    color: white;
+    padding: 50px 8% 20px;
+}
+
+.footer-content {
+    max-width: 1150px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    gap: 40px;
+    padding-bottom: 35px;
+}
+
+.footer-about {
+    max-width: 400px;
+}
+
+.footer-about h2 {
+    font-size: 26px;
+    margin-bottom: 15px;
+}
+
+.footer-about p {
+    color: #cbd0e0;
+    line-height: 1.7;
+    font-size: 14px;
+}
+
+.footer-links {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.footer-links h3 {
+    font-size: 18px;
+    margin-bottom: 5px;
+}
+
+.footer-links a {
+    color: #cbd0e0;
+    text-decoration: none;
+    font-size: 14px;
+    transition: color 0.2s ease;
+}
+
+.footer-links a:hover {
+    color: white;
+}
+
+.footer-bottom {
+    max-width: 1150px;
+    margin: 0 auto;
+    border-top: 1px solid rgba(255,255,255,0.15);
+    padding-top: 20px;
+    text-align: center;
+}
+
+.footer-bottom p {
+    color: #aeb5cc;
+    font-size: 13px;
+}
+
+@media (max-width: 600px) {
+    .footer-content {
+        flex-direction: column;
+        gap: 30px;
+    }
+
+    .home-footer {
+        padding: 40px 22px 20px;
+    }
+}
+
+
+

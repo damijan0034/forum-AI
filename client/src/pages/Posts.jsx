@@ -4,17 +4,31 @@ import api from "../api/api";
 import { Link } from "react-router-dom";
 import "../styles/Posts.css";
 
+import { useSearchParams } from "react-router-dom";
+
 
 
 function Posts() {
+
+    const [searchParams] = useSearchParams();
     const [posts, setPosts] = useState([]);
     const [loading, setLoading] = useState(true);
 
     const [search, setSearch] = useState("");
-    const [category, setCategory] = useState("All");
+    const [category, setCategory] = useState(
+    searchParams.get("category") || "All"
+);
 
     const [page, setPage] = useState(1);
     const [totalPages, setTotalPages] = useState(1);
+
+    useEffect(() => {
+    const urlCategory = searchParams.get("category");
+
+    setCategory(urlCategory || "All");
+    setPage(1);
+
+}, [searchParams]);
 
     useEffect(() => {
         const getPosts = async () => {
@@ -42,6 +56,8 @@ function Posts() {
         getPosts();
 
     }, [page, search, category]);
+
+   
 
     
 
